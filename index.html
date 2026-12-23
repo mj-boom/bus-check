@@ -51,14 +51,14 @@ li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padd
 .ct{display:inline-block!important;background:var(--cool);color:var(--ink)!important;border-radius:6px;padding:1px 9px;font-weight:700}
 h2 .ct{font-size:20px;padding:3px 12px}
 .who .ct{font-size:14px}
-.dots{display:inline-flex;gap:5px;align-items:center;vertical-align:middle}
-.dots i{width:15px;height:15px;border-radius:50%;border:3px solid var(--red)}
-.dots .y{background:var(--soft);border-color:var(--soft)}
+.dots{display:inline-flex;gap:3px;flex:none;vertical-align:middle}
+.dots svg{width:19px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linejoin:round}
+.dots .y{fill:var(--ink)}
 .cnt{display:inline-block;background:var(--redbg);color:var(--red);border-radius:99px;padding:1px 10px;font-weight:700}
 .cnt.ok{background:none;color:inherit;padding:0}
-.chips button.cls{display:inline-flex;align-items:center;gap:10px;padding:0 12px 0 6px}
-.cls .ct{padding:5px 9px}
-.cls.done .ct{background:none;color:var(--soft)!important;padding-inline:4px 0}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jump button{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--cool);font-weight:700;font-size:17px;padding:0 12px;min-height:48px;text-align:start}
+.jump .done{background:none;color:var(--soft);font-weight:500}
 .chg{color:var(--red)!important;font-weight:700}
 .ph{flex:none;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;overflow:hidden;background:var(--zone);display:grid;place-items:center;font-weight:700;font-size:20px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -136,8 +136,10 @@ const dropOrphans=()=>Object.keys(P).forEach(id=>D.kids.some(k=>k.id===id)||setP
 const shrink=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onerror=()=>{URL.revokeObjectURL(u);no()};i.onload=()=>{const n=Math.min(i.naturalWidth,i.naturalHeight),z=Math.min(n,360),c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.drawImage(i,(i.naturalWidth-n)/2,(i.naturalHeight-n)/2,n,n,0,0,z,z);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.src=u});
 const demoFace=i=>{const sk=['#f0c49a','#d9a066','#b97a48','#8d5a34'][i%4],h=['#2b1a10','#4a2c17','#17120f'][i%3],bg=['#9ad0ec','#f7b7a3','#b9e0b0','#d8c2f0','#ffe08a'][i%5],long=[1,3,5,7,9,11].includes(i),gl=i===0;
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${long?`<path d="M22 50a28 30 0 0 1 56 0v34H22z" fill="${h}"/>`:''}<path d="M18 100a32 24 0 0 1 64 0z" fill="${['#c8102e','#1a6dff','#ffffff','#2e7d4f'][i%4]}"/><rect x="42" y="66" width="16" height="16" fill="${sk}"/><ellipse cx="50" cy="50" rx="23" ry="26" fill="${sk}"/><path d="M26 46a24 25 0 0 1 48 0q-${10+i%5*4}-${12-i%3*3}-24-10t-24 10z" fill="${h}"/><circle cx="41" cy="51" r="3" fill="#17140a"/><circle cx="59" cy="51" r="3" fill="#17140a"/>${gl?'<g fill="none" stroke="#1a6dff" stroke-width="3"><circle cx="40" cy="51" r="8"/><circle cx="60" cy="51" r="8"/><path d="M48 51h4"/></g>':''}<path d="M42 62q8 ${5+i%3*2} 16 0" fill="none" stroke="#17140a" stroke-width="2.5" stroke-linecap="round"/></svg>`)};
+// Stand-in for a child without a photo. Hair, skin and features are the same for everyone on purpose, so it never looks like a clue to who the child is.
+const standIn=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${['#9ad0ec','#f7b7a3','#b9e0b0','#d8c2f0','#ffe08a','#a8e0d8','#f5bdd6'][i%7]}"/><path d="M18 100a32 24 0 0 1 64 0z" fill="${['#ffffff','#2f5d8a','#e0663c','#3f8f6b','#7a4fa3'][i%5]}"/><rect x="42" y="66" width="16" height="16" fill="#e3ad7c"/><ellipse cx="50" cy="50" rx="23" ry="26" fill="#eebd8f"/><path d="M26 47a24 25 0 0 1 48 0q-12-11-24-11t-24 11z" fill="#4a3428"/><circle cx="41" cy="51" r="3" fill="#17140a"/><circle cx="59" cy="51" r="3" fill="#17140a"/><path d="M42 61q8 7 16 0" fill="none" stroke="#17140a" stroke-width="2.5" stroke-linecap="round"/></svg>`);
 const NAMES=SAMPLE.split('\n').map(l=>l.split('|')[1].trim());
-const pic=k=>{const i=D.sample?NAMES.indexOf(k.name):-1,u=P[k.id]||(i>=0?demoFace(i):'');return u?`<img alt="" src="${esc(u)}">`:esc((k.name||'?').trim().charAt(0))};
+const pic=k=>{const i=D.sample?NAMES.indexOf(k.name):-1,at=D.kids.findIndex(x=>x.id===k.id),u=P[k.id]||(i>=0?demoFace(i):standIn(at<0?D.kids.length:at));return `<img alt="" src="${esc(u)}">`};
 // Installed copies on iPhone keep their own storage, separate from Safari, so data must be entered in the installed app.
 const INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let ready=false,file=null;
@@ -174,13 +176,14 @@ function toast(t,u){undo=u;$('#toast').innerHTML=`<span>${esc(t)}</span>`+(u?`<b
 
 const who=(k,extra='')=>{const s=S(k),c=s.bus&&s.bus!==k.bus;return `<button class="ph" data-a="kid" data-v="${esc(k.id)}" aria-label="${esc(k.name)} ${L('크게 보기','details')}">${pic(k)}</button><button class="who" data-a="kid" data-v="${esc(k.id)}" data-k="w${esc(k.id)}"><b dir="auto">${esc(k.name)}</b><span>${esc(k.ko)}</span><span>${tag(busOf(k))} ${c?`<span class="chg" style="display:inline">${L('오늘만 변경','Today only')}</span> `:''}${[memo(k),s.note].filter(Boolean).map(esc).concat(extra||[]).join(' · ')}</span></button>`};
 const state=k=>`<button class="st" data-a="kid" data-v="${esc(k.id)}">${TXT[S(k).st]}${S(k).st==='b'&&S(k).tb?' '+esc(S(k).tb):S(k).st==='p'&&S(k).tp?' '+esc(S(k).tp):''}</button>`;
-// Class names often end in a number ("Abuja 1"), so the children left in a class are drawn as circles, not digits.
+// Class names often end in a number ("Abuja 1"), so the children left in a class are drawn as people, not digits: outline = still to check, filled = checked.
 // Yellow is always bus A and blue is always bus B. Red is kept for a missing child.
 const bc=b=>b==='A'?'ba':b==='B'?'bb':'bc';
 const tag=b=>`<span class="tag ${bc(b)}">${L('버스','Bus')} ${esc(b)}</span>`;
+const person=y=>`<svg viewBox="0 0 19 22" class="${y?'y':''}" aria-hidden="true"><circle cx="9.5" cy="6" r="4"/><path d="M2 20.5v-1.5a6.5 6.5 0 0 1 6.5-6.5h2a6.5 6.5 0 0 1 6.5 6.5v1.5z"/></svg>`;
 const ct=c=>`<span class="ct" dir="auto">${esc(c)}</span>`;
 const dots=c=>{const ks=D.kids.filter(k=>k.cls===c),n=ks.filter(k=>S(k).st==='w').length,say=n?L(`${n}명 남음`,`${n} left`):L('모두 확인함','All checked');
-  return ks.length>6&&n?`<span class="cnt">${say}</span>`:`<span class="dots" role="img" aria-label="${say}">${ks.map((k,i)=>`<i class="${i<ks.length-n?'y':''}"></i>`).join('')}</span>`};
+  return ks.length>4&&n?`<span class="cnt">${say}</span>`:`<span class="dots" role="img" aria-label="${say}">${ks.map((k,i)=>person(i<ks.length-n)).join('')}</span>`};
 const off=k=>['a','o'].includes(S(k).st)?' class="off"':'';
 const alerts=()=>(update?`<button class="main" style="margin:0 0 12px" data-a="reload">${L('새 버전이 있습니다. 눌러서 바꾸기','New version ready. Tap to update')}</button>`:'')+(broken?`<p class="warn">${L('이 브라우저에서는 저장이 되지 않습니다. 화면을 닫으면 체크가 사라집니다.','This browser cannot save. Your checks will be lost when you close this page.')}</p>`:'')+(PWA&&!INSTALLED?`<div class="notice" style="border-radius:10px"><b>${L('먼저 홈 화면에 추가해 주세요.','Add this to your Home Screen first.')}</b>\n${IOS?L('사파리에서 공유 버튼을 누르고 "홈 화면에 추가"를 고르세요. "웹 앱으로 열기"는 켜 두세요. 그다음 홈 화면의 노란 버스 아이콘으로 여세요. 여기(사파리)에 넣은 명단은 아이콘으로 연 앱에 보이지 않습니다.','In Safari, tap Share, then "Add to Home Screen". Keep "Open as Web App" on. Then open the app from the yellow bus icon. A list entered here in Safari will not appear in the app you open from the icon.'):L('크롬 메뉴(점 세 개)에서 "홈 화면에 추가"를 누르고, 홈 화면의 노란 버스 아이콘으로 여세요.','In the Chrome menu (three dots), tap "Add to Home screen", then open the app from the yellow bus icon.')}</div>`:'');
 const notice=()=>`<button class="notice" data-a="notice">${D.day.notice?`<b>${L('오늘 공지','Today\'s notice')}</b>\n`+esc(D.day.notice):L('오늘 공지 적어 두기 (톡방 변경 사항 등)','Add today\'s notice (changes from the group chat)')}</button>`;
@@ -188,7 +191,7 @@ const notice=()=>`<button class="notice" data-a="notice">${D.day.notice?`<b>${L(
 const V={
  pick(){const cs=classes();if(!cs.length)return empty();
   const left=c=>D.kids.filter(k=>k.cls===c&&S(k).st==='w').length;
-  return notice()+`<div class="chips">${cs.map((c,i)=>`<button class="cls ${left(c)?'':'done'}" data-a="jump" data-v="${i}">${ct(c)}${left(c)?dots(c):L('완료','done')}</button>`).join('')}</div>`+
+  return notice()+`<div class="jump">${cs.map((c,i)=>`<button class="cls ${left(c)?'':'done'}" data-a="jump" data-v="${i}"><span dir="auto">${esc(c)}</span>${left(c)?dots(c):`<span>${L('완료','done')}</span>`}</button>`).join('')}</div>`+
   cs.map((c,i)=>{const ks=sorted().filter(k=>k.cls===c);return `<section id="c${i}"><h2>${ct(c)}<small>${left(c)?dots(c)+' '+L('남음','left'):L('모두 확인함','All checked')}</small></h2><ul>${ks.map(k=>`<li${off(k)}>${who(k)}${S(k).st==='w'?`<button class="no" data-a="set" data-s="a" data-v="${esc(k.id)}">${L('결석','Absent')}</button><button class="go ${bc(busOf(k))}" data-a="set" data-s="p" data-v="${esc(k.id)}">${L('픽업','Pick up')}</button>`:state(k)}</li>`).join('')}</ul></section>`}).join('')},
  board(){const bs=buses();if(!bs.length)return empty();if(!bs.includes(ui.bus))ui.bus=bs[0];
   const b=ui.bus,all=riders(b),m=missing(b),dep=D.day.dep[b],out=sorted().filter(k=>busOf(k)===b&&off(k));
@@ -237,7 +240,7 @@ const F={
 function open(type,arg){const h=F[type](arg);if(!h)return;sheet=[type,arg];$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0}
 const shut=()=>{pend=undefined;undo=null;$('#toast').hidden=true;if($('#dlg').open)$('#dlg').close()};
 $('#dlg').addEventListener('close',()=>{sheet=null;pend=undefined});
-const preview=u=>{pend=u;const k=D.kids.find(x=>x.id===sheet?.[1]);$('#prev').innerHTML=u?`<img alt="" src="${esc(u)}">`:esc((k?.name||'?').charAt(0));$('#nophoto').hidden=!u};
+const preview=u=>{pend=u;const k=D.kids.find(x=>x.id===sheet?.[1]);$('#prev').innerHTML=`<img alt="" src="${esc(u||standIn(k?D.kids.indexOf(k):D.kids.length))}">`;$('#nophoto').hidden=!u};
 $('#dlg').addEventListener('change',async e=>{if(e.target.id!=='f-photo'||!e.target.files[0])return;const at=sheet;$('#err').textContent='';try{const u=await shrink(e.target.files[0]);if(sheet===at)preview(u)}catch(x){if(sheet===at)$('#err').textContent=L('이 사진은 열 수 없습니다. JPG 사진으로 다시 골라 주세요.','This photo cannot be opened. Please choose a JPG.')}});
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){open('text',t)}};
 const val=i=>$('#f-'+i).value.trim();
