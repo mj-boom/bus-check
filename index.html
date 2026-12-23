@@ -84,7 +84,8 @@ li.off b{text-decoration:line-through;color:var(--soft)}
 .miss b{font-size:18px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:4;padding-bottom:var(--low)}
 nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav button{min-height:62px;border-radius:0;font-weight:700;font-size:15px;padding:0 4px;color:var(--soft)}
+nav button{min-height:62px;border-radius:0;font-weight:700;font-size:17px;padding:0 2px;position:relative;color:var(--soft)}
+nav button+button::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:1px;background:var(--soft);opacity:.5}
 nav [aria-current=page]{color:var(--ink);box-shadow:inset 0 5px var(--ink)}
 #toast{position:fixed;inset:auto 12px calc(72px + var(--low));z-index:5;max-width:656px;margin:auto;background:var(--solid);color:var(--onsolid);border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:52px}
 #toast button{font-weight:700;text-decoration:underline;flex:none}
@@ -111,7 +112,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="top"><header><h1><b id="title">하교 버스 체크</b><span id="date"></span><button id="lang" data-a="lang">English</button></h1><div class="nums" id="nums" aria-live="polite"></div></header></div>
 <main id="main"></main>
 <div id="toast" role="status" hidden></div>
-<nav aria-label="화면"><div class="in"><button data-a="tab" data-v="pick">1. 반별 픽업</button><button data-a="tab" data-v="board">2. 버스 탑승</button><button data-a="tab" data-v="log">기록</button><button data-a="tab" data-v="list">명단</button></div></nav>
+<nav aria-label="화면"><div class="in"><button data-a="tab" data-v="pick">픽업</button><button data-a="tab" data-v="board">탑승</button><button data-a="tab" data-v="log">기록</button><button data-a="tab" data-v="list">명단</button></div></nav>
 <dialog id="dlg" aria-label="상세"></dialog>
 <script>
 {
@@ -242,7 +243,7 @@ const empty=()=>`<h2>${L('명단이 비어 있습니다','The list is empty')}</
 
 function render(){
   document.documentElement.lang=lang;$('#title').textContent=document.title=L('하교 버스 체크','Bus dismissal check');$('#lang').textContent=L('English','한국어');$('#lang').lang=L('en','ko');
-  $('nav').setAttribute('aria-label',L('화면','Screens'));$('#dlg').setAttribute('aria-label',L('상세','Details'));[...document.querySelectorAll('nav button')].forEach((b,i)=>b.textContent=[L('1. 반별 픽업','1. Pick up'),L('2. 버스 탑승','2. Board bus'),L('기록','History'),L('명단','List')][i]);
+  $('nav').setAttribute('aria-label',L('화면','Screens'));$('#dlg').setAttribute('aria-label',L('상세','Details'));[...document.querySelectorAll('nav button')].forEach((b,i)=>b.textContent=[L('픽업','Pick up'),L('탑승','Board'),L('기록','History'),L('명단','List')][i]);
   const f=document.activeElement?.dataset?.k,n=t=>D.kids.filter(k=>S(k).st===t).length,d=new Date();
   $('#date').textContent=d.toLocaleDateString(L('ko-KR','en-GB'),{month:L('long','short'),day:'numeric',weekday:'short'});
   $('#nums').innerHTML=[['w',L('교실에 남음','In class')],['p',L('나와 함께','With me')],['b',L('버스 탑승','On bus')]].map(([k,t])=>`<div><b>${n(k)}</b><span>${t}</span></div>`).join('');
