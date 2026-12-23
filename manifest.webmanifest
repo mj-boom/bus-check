@@ -1,1 +1,1 @@
-{"name":"하교 버스 체크","short_name":"버스 체크","lang":"ko","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffc60b","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{"name":"하교 버스 체크","short_name":"버스 체크","lang":"ko","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
