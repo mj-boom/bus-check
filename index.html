@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>하교 버스 체크</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffc60b"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#fff8e2"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{color-scheme:light dark;--low:env(safe-area-inset-bottom,0px);--bus:#ffc60b;--on:#17140a;--bg:light-dark(#fff,#14130f);--ink:light-dark(#17140a,#fbf6e6);--soft:light-dark(#625c4a,#b9b199);--line:light-dark(#ded8c6,#3b372b);--cool:light-dark(#dde3ea,#3a444f);--zone:light-dark(#fff6d6,#26220f);--red:light-dark(#c8102e,#ff7a83);--redbg:light-dark(#ffe9ec,#3d1318);--solid:light-dark(#17140a,#fbf6e6);--onsolid:light-dark(#fff,#17140a)}
+:root{color-scheme:light dark;--low:env(safe-area-inset-bottom,0px);--bus:#ffc60b;--on:#17140a;--bg:light-dark(#fff,#1d2026);--glass:light-dark(#fffffff0,#2a2e36f0);--card:light-dark(#ffffffe6,#262a31);--pill:light-dark(#e4e9ef,#444b56);--shade:0 8px 30px light-dark(#1b2a4a2e,#0008);--ink:light-dark(#17140a,#fbf6e6);--soft:light-dark(#625c4a,#b9b199);--line:light-dark(#ded8c6,#3b372b);--cool:light-dark(#dde3ea,#3a444f);--zone:light-dark(#fff6d6,#26220f);--red:light-dark(#c8102e,#ff7a83);--redbg:light-dark(#ffe9ec,#3d1318);--solid:light-dark(#17140a,#fbf6e6);--onsolid:light-dark(#fff,#17140a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* The installed iPhone app always leaves room for the home bar, even if the phone reports none. */
 :root.iosapp{--low:max(env(safe-area-inset-bottom,0px),30px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:calc(150px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;touch-action:manipulation;padding:0 14px}
@@ -36,7 +36,6 @@ main{padding:12px max(16px,env(safe-area-inset-right,0px)) calc(170px + var(--lo
 .chips button{border:2px solid var(--line);font-weight:600}
 .chips .pickbus{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 6px}
 .pickbus .tag{padding:5px 9px;font-size:17px}
-.chips .pickbus[aria-pressed=true]{background:var(--bg);color:var(--ink);border:3px solid var(--ink)}
 .main.ba,.main.bb,.main.bc{background:var(--c);color:var(--t)}
 h2 .tag{font-size:22px;padding:3px 12px}
 .chips .done{color:var(--soft)}
@@ -70,13 +69,6 @@ h2 .ct{font-size:20px;padding:3px 12px}
 .no{border:2px solid var(--line);min-height:60px;width:56px;padding:0;flex:none;font-size:14px}
 .st{flex:none;min-height:60px;font-weight:700;padding:0 6px 0 12px;text-align:end}
 li.off b{text-decoration:line-through;color:var(--soft)}
-.bus{background:var(--c);color:var(--t);border-radius:22px 34px 10px 10px;padding:14px 14px 26px;margin:14px 0 34px;position:relative;border-bottom:7px solid #17140a}
-.bus:before,.bus:after{content:"";position:absolute;bottom:-27px;width:46px;height:46px;border-radius:50%;background:radial-gradient(#d9d4c4 0 28%,#17140a 30%)}
-.bus:before{left:13%}.bus:after{right:13%}
-.win{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}
-.win i{font-style:normal;height:50px;border-radius:7px;background:#fff;color:#c8102e;border:2px dashed #c8102e;display:grid;place-items:center;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
-.win .b{background:#17140a;color:#fff;border:2px solid #17140a}
-.bus p{margin:10px 0 0;font-weight:700;font-size:19px}
 .main{display:block;width:100%;min-height:60px;background:var(--solid);color:var(--onsolid);font-weight:700;font-size:18px;margin-top:14px}
 .sub{border:2px solid var(--line);font-weight:600;width:100%;margin-top:10px}
 .danger{color:var(--red)}
@@ -106,6 +98,45 @@ input,textarea{width:100%;font-size:16px;padding:11px 12px;border:2px solid var(
 textarea{min-height:110px;resize:vertical}
 .hint{color:var(--soft);font-size:14px;margin:6px 0}
 .row{display:flex;gap:10px}.row>*{flex:1}
+/* Look: soft background, white cards, pill buttons, floating glass bars */
+body{background:light-dark(#f2f4f7,#121418)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(170deg,light-dark(#fff3c9,#2b2510) 0,light-dark(#f2f4f7,#121418) 38%,light-dark(#dfe8fb,#131a2a) 100%)}
+.top{background:light-dark(#fff8e2ee,#1f1c12ee);color:var(--ink);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header{padding:10px 16px 8px}h1{font-size:19px;line-height:1.2}h1 span{font-size:14px;color:var(--soft)}
+#lang{border:0;background:var(--card);border-radius:99px;font-size:14px;padding:0 14px;margin:0}
+.nums{display:flex;gap:18px;margin:0}.nums div,.nums div:first-child{border:0;padding:0;display:flex;align-items:baseline;gap:5px}
+.nums b{display:inline;font-size:21px;line-height:1.3}.nums span{font-size:14px;color:var(--soft)}
+.notice{border-radius:18px;background:var(--card);padding:11px 16px}button.notice{color:var(--soft);font-size:15px}button.notice.has{color:var(--ink);background:light-dark(#ffedae,#4a3c0c)}
+li{border:0;background:var(--card);border-radius:20px;padding:9px 12px;margin-bottom:8px;min-height:72px}
+.who{min-height:52px;padding:0}.who span{display:inline}.who .tag{border-radius:99px;font-size:13px;margin-inline-end:4px;padding:0 7px}
+.go,.no{width:auto;min-width:74px;min-height:52px;border-radius:99px;font-size:16px;padding:0 14px}.no{min-width:56px;border:0;background:var(--pill);font-weight:600;font-size:15px}
+li.in,li.off{background:none;min-height:62px;padding:4px 12px;margin-bottom:4px}li.in .ph,li.off .ph{opacity:.55}li.in .who b{color:var(--soft);font-weight:600}
+.st{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--soft);padding:0;min-height:52px;line-height:1.25;font-variant-numeric:tabular-nums}
+.st small{display:block;font-size:13px;font-weight:500}
+.st i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--t);display:grid;place-items:center;font-weight:800}
+h2{margin:24px 0 8px;align-items:center}h2 .ct{border-radius:99px;padding:3px 14px}h2 button{border-radius:99px;background:var(--card)}
+.jump button{border-radius:18px;background:var(--card);min-height:52px;padding:0 12px}.jump button>span:first-child{white-space:nowrap;overflow-wrap:normal;flex:none}.jump .dots svg{width:17px}.jump .done{background:none}
+.main{border-radius:99px}.sub{border:0;border-radius:99px;background:var(--card);min-height:50px}dialog .sub{background:var(--pill)}
+.miss,.warn{border-radius:20px}.miss{padding:14px 16px}
+dialog{border-radius:30px 30px 0 0;padding:24px 18px calc(20px + var(--low))}input,textarea{border-radius:14px}
+.chips button{border:0;border-radius:99px;background:var(--pill)}.pickbus .tag{border-radius:99px}.chips .pickbus{padding:0 7px}.chips .pickbus[aria-pressed=true]{background:var(--solid)}
+.buses{display:flex;gap:8px;margin-bottom:12px}
+.buses button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:0 10px;border-radius:24px;background:var(--card);text-align:start;font-weight:700;font-size:17px;line-height:1.2}
+.buses small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.buses [aria-pressed=true]{background:var(--solid);color:var(--onsolid)}.buses [aria-pressed=true] small{color:inherit;opacity:.75}
+.face{width:44px;height:44px;flex:none}.face.xl{width:92px;height:92px;display:block;margin:0 auto 6px}
+body:after{content:"";position:fixed;inset:auto 0 0;height:calc(70px + max(12px,var(--low)));z-index:2;pointer-events:none;background:linear-gradient(transparent,light-dark(#e9eef8,#12161f) 65%)}
+.float,nav{background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:var(--shade)}
+.float{position:fixed;inset:auto 14px calc(68px + max(12px,var(--low)));max-width:652px;margin:auto;z-index:3;border-radius:28px;padding:11px 18px 13px;display:flex;align-items:center;gap:14px;min-height:64px}
+.float>b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.float>b small{font-size:18px;opacity:.55}.float div{flex:1;font-weight:700}
+.float u{display:block;height:8px;border-radius:9px;background:var(--pill);margin-top:6px;overflow:hidden}.float u i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.float.all{padding:6px}.float .main{margin:0;min-height:54px}
+nav{inset:auto 14px max(12px,var(--low));max-width:652px;margin:auto;border:0;border-radius:99px;padding:0 6px}
+nav button{min-height:58px;z-index:0}nav button+button::before{display:none}nav [aria-current=page]{box-shadow:none}
+nav [aria-current=page]::after{content:"";position:absolute;inset:8px 1px;border-radius:99px;background:var(--pill);z-index:-1}
+#toast{inset:auto 14px calc(68px + max(12px,var(--low)));border-radius:26px;padding:4px 8px 4px 20px}
+[data-tab=board] #toast{bottom:calc(142px + max(12px,var(--low)))}[data-tab=board] main{padding-bottom:calc(190px + var(--low))}
+table{background:var(--card);border-radius:20px;overflow:hidden}th:first-child,td:first-child{padding-inline-start:12px}td:last-child,th:last-child{padding-inline-end:6px}tbody tr:first-child td{border-top:0}
+.wk button{border-radius:99px;background:var(--card)}td+td .tag{border-radius:99px}
 </style>
 </head>
 <body>
@@ -229,34 +260,38 @@ function change(k,patch,msg){
 }
 function toast(t,u){undo=u;$('#toast').innerHTML=`<span>${esc(t)}</span>`+(u?`<button data-a="undo">${L('되돌리기','Undo')}</button>`:'');$('#toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('#toast').hidden=true;undo=null},7000)}
 
-const who=(k,extra='')=>{const s=S(k),c=s.bus&&s.bus!==k.bus;return `<button class="ph" data-a="kid" data-v="${esc(k.id)}" aria-label="${esc(k.name)} ${L('크게 보기','details')}">${pic(k)}</button><button class="who" data-a="kid" data-v="${esc(k.id)}" data-k="w${esc(k.id)}"><b dir="auto">${esc(k.name)}</b><span>${esc(k.ko)}</span><span>${tag(busOf(k))} ${c?`<span class="chg" style="display:inline">${L('오늘만 변경','Today only')}</span> `:''}${[memo(k),s.note].filter(Boolean).map(esc).concat(extra||[]).join(' · ')}</span></button>`};
-const state=k=>`<button class="st" data-a="kid" data-v="${esc(k.id)}">${TXT[S(k).st]}${S(k).st==='b'&&S(k).tb?' '+esc(S(k).tb):S(k).st==='p'&&S(k).tp?' '+esc(S(k).tp):''}</button>`;
+const who=(k,extra='',tagged=true)=>{const s=S(k),c=s.bus&&s.bus!==k.bus;return `<button class="ph" data-a="kid" data-v="${esc(k.id)}" aria-label="${esc(k.name)} ${L('크게 보기','details')}">${pic(k)}</button><button class="who" data-a="kid" data-v="${esc(k.id)}" data-k="w${esc(k.id)}"><b dir="auto">${esc(k.name)}</b><span>${tagged||c?tag2(busOf(k)):''}${c?`<span class="chg">${L('오늘만 변경','Today only')}</span> `:''}${[].concat(extra||[],[k.ko,memo(k),s.note].filter(Boolean).map(esc)).join(' · ')}</span></button>`};
+const state=k=>{const x=S(k),t=x.st==='b'?x.tb:x.st==='p'?x.tp:'';return `<button class="st ${bc(busOf(k))}" data-a="kid" data-v="${esc(k.id)}"><span>${TXT[x.st]}${t?`<small>${esc(t)}</small>`:''}</span>${['p','b'].includes(x.st)?'<i aria-hidden="true">✓</i>':''}</button>`};
 // Class names often end in a number ("Abuja 1"), so the children left in a class are drawn as people, not digits: outline = still to check, filled = checked.
 // Yellow is always bus A and blue is always bus B. Red is kept for a missing child.
 const bc=b=>b==='A'?'ba':b==='B'?'bb':'bc';
 const tag=b=>`<span class="tag ${bc(b)}">${L('버스','Bus')} ${esc(b)}</span>`;
 const person=y=>`<svg viewBox="0 0 19 22" class="${y?'y':''}" aria-hidden="true"><circle cx="9.5" cy="6" r="4"/><path d="M2 20.5v-1.5a6.5 6.5 0 0 1 6.5-6.5h2a6.5 6.5 0 0 1 6.5 6.5v1.5z"/></svg>`;
+// A small smiling bus seen from the front, with its letter in the windscreen
+const face=(b,x='')=>`<svg class="face ${bc(b)} ${x}" viewBox="0 0 48 48" aria-hidden="true"><path d="M3.5 17v8M44.5 17v8" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><rect x="10" y="38" width="8" height="9" rx="3.5" fill="#3a3f47"/><rect x="30" y="38" width="8" height="9" rx="3.5" fill="#3a3f47"/><rect x="6" y="3" width="36" height="40" rx="12" fill="var(--c)"/><rect x="10.5" y="8" width="27" height="18" rx="7" fill="#fff"/><text x="24" y="22.6" text-anchor="middle" font-size="16" font-weight="800" fill="#17140a">${esc(b)}</text><circle cx="14" cy="33" r="3.6" fill="#fff"/><circle cx="34" cy="33" r="3.6" fill="#fff"/><circle cx="14.6" cy="33" r="2" fill="#17140a"/><circle cx="33.4" cy="33" r="2" fill="#17140a"/><path d="M20.5 34q3.5 3.6 7 0" fill="none" stroke="var(--t)" stroke-width="2" stroke-linecap="round"/></svg>`;
 const tag2=b=>`<span class="tag ${bc(b)}" role="img" aria-label="${L('버스','Bus')} ${esc(b)}">${esc(b)}</span>`;
 const ct=c=>`<span class="ct" dir="auto">${esc(c)}</span>`;
 const dots=c=>{const ks=D.kids.filter(k=>k.cls===c),n=ks.filter(k=>S(k).st==='w').length,say=n?L(`${n}명 남음`,`${n} left`):L('모두 확인함','All checked');
   return ks.length>4&&n?`<span class="cnt">${say}</span>`:`<span class="dots" role="img" aria-label="${say}">${ks.map((k,i)=>person(i<ks.length-n)).join('')}</span>`};
 const off=k=>['a','o'].includes(S(k).st)?' class="off"':'';
+const row=k=>S(k).st==='w'?'':off(k)||' class="in"';
 const alerts=()=>(update?`<button class="main" style="margin:0 0 12px" data-a="reload">${L('새 버전이 있습니다. 눌러서 바꾸기','New version ready. Tap to update')}</button>`:'')+(broken?`<p class="warn">${L('이 브라우저에서는 저장이 되지 않습니다. 화면을 닫으면 체크가 사라집니다.','This browser cannot save. Your checks will be lost when you close this page.')}</p>`:'')+(PWA&&!INSTALLED?`<div class="notice" style="border-radius:10px"><b>${L('먼저 홈 화면에 추가해 주세요.','Add this to your Home Screen first.')}</b>\n${IOS?L('사파리에서 공유 버튼을 누르고 "홈 화면에 추가"를 고르세요. "웹 앱으로 열기"는 켜 두세요. 그다음 홈 화면의 노란 버스 아이콘으로 여세요. 여기(사파리)에 넣은 명단은 아이콘으로 연 앱에 보이지 않습니다.','In Safari, tap Share, then "Add to Home Screen". Keep "Open as Web App" on. Then open the app from the yellow bus icon. A list entered here in Safari will not appear in the app you open from the icon.'):L('크롬 메뉴(점 세 개)에서 "홈 화면에 추가"를 누르고, 홈 화면의 노란 버스 아이콘으로 여세요.','In the Chrome menu (three dots), tap "Add to Home screen", then open the app from the yellow bus icon.')}</div>`:'');
-const notice=()=>`<button class="notice" data-a="notice">${D.day.notice?`<b>${L('오늘 공지','Today\'s notice')}</b>\n`+esc(D.day.notice):L('오늘 공지 적어 두기 (톡방 변경 사항 등)','Add today\'s notice (changes from the group chat)')}</button>`;
+const notice=()=>`<button class="notice ${D.day.notice?'has':''}" data-a="notice">${D.day.notice?`<b>${L('오늘 공지','Today\'s notice')}</b>\n`+esc(D.day.notice):L('+ 오늘 공지','+ Today\'s notice')}</button>`;
 
 const V={
  pick(){const cs=classes();if(!cs.length)return empty();
   const left=c=>D.kids.filter(k=>k.cls===c&&S(k).st==='w').length;
   return notice()+`<div class="jump">${cs.map((c,i)=>`<button class="cls ${left(c)?'':'done'}" data-a="jump" data-v="${i}"><span dir="auto">${esc(c)}</span>${left(c)?dots(c):`<span>${L('완료','done')}</span>`}</button>`).join('')}</div>`+
-  cs.map((c,i)=>{const ks=sorted().filter(k=>k.cls===c);return `<section id="c${i}"><h2>${ct(c)}<small>${left(c)?dots(c)+' '+L('남음','left'):L('모두 확인함','All checked')}</small></h2><ul>${ks.map(k=>`<li${off(k)}>${who(k)}${S(k).st==='w'?`<button class="no" data-a="set" data-s="a" data-v="${esc(k.id)}">${L('결석','Absent')}</button><button class="go ${bc(busOf(k))}" data-a="set" data-s="p" data-v="${esc(k.id)}">${L('픽업','Pick up')}</button>`:state(k)}</li>`).join('')}</ul></section>`}).join('')},
+  cs.map((c,i)=>{const ks=sorted().filter(k=>k.cls===c);return `<section id="c${i}"><h2>${ct(c)}<small>${left(c)?dots(c)+' '+L('남음','left'):L('모두 확인함','All checked')}</small></h2><ul>${ks.map(k=>`<li${row(k)}>${who(k)}${S(k).st==='w'?`<button class="no" data-a="set" data-s="a" data-v="${esc(k.id)}">${L('결석','Absent')}</button><button class="go ${bc(busOf(k))}" data-a="set" data-s="p" data-v="${esc(k.id)}">${L('픽업','Pick up')}</button>`:state(k)}</li>`).join('')}</ul></section>`}).join('')},
  board(){const bs=buses();if(!bs.length)return empty();if(!bs.includes(ui.bus))ui.bus=bs[0];
   const b=ui.bus,all=riders(b),m=missing(b),dep=D.day.dep[b],out=sorted().filter(k=>busOf(k)===b&&off(k));
-  return notice()+`<div class="chips">${bs.map(x=>{const n=missing(x).length;return `<button class="pickbus" data-a="bus" data-v="${esc(x)}" aria-pressed="${x===b}">${tag(x)}<span class="cnt ${n&&!D.day.dep[x]?'':'ok'}">${D.day.dep[x]?L('출발함','departed'):n?n+L('명 남음',' left'):L('모두 확인','all on')}</span></button>`}).join('')}</div>
-  <div class="bus ${bc(b)}"><div class="win">${all.map(k=>`<i class="${S(k).st}">${esc(nick(k).split(' ')[0])}</i>`).join('')}</div><p>${L(`버스 ${esc(b)}: ${all.length}명 중 ${all.length-m.length}명 탑승`,`Bus ${esc(b)}: ${all.length-m.length} of ${all.length} on board`)}</p></div>
-  <ul>${all.concat(out).map(k=>`<li${off(k)}>${who(k,ct(k.cls)+(S(k).st==='w'?` · <span class="chg" style="display:inline">${L('아직 픽업 안 함','Not picked up yet')}</span>`:''))}${['w','p'].includes(S(k).st)?`<button class="go ${bc(busOf(k))}" data-a="set" data-s="b" data-v="${esc(k.id)}">${L('탑승','Board')}</button>`:state(k)}</li>`).join('')}</ul>`+
-  (dep?`<div class="notice" style="margin-top:14px;border-radius:10px">${tag(b)} <b>${L(`출발 확인함 ${esc(dep.t)}</b> (${dep.n}명)`,`departure confirmed ${esc(dep.t)}</b> (${dep.n} children)`)}</div>`:
-   m.length?`<div class="miss">${tag(b)} ${L(`아직 출발하면 안 됩니다. ${m.length}명이 버스에 없습니다.`,`Do not leave yet. Not on the bus: ${m.length}`)}${m.map(k=>`<div class="m"><span class="ph">${pic(k)}</span><b dir="auto">${esc(k.name)} </b>${ct(k.cls)}</div>`).join('')}</div>`:
-   `<button class="main ${bc(b)}" data-a="depart">${L(`버스 ${esc(b)} 출발 전 마지막 확인`,`Bus ${esc(b)}: final check before leaving`)}</button>`)},
+  const on=all.length-m.length;
+  return notice()+`<div class="buses">${bs.map(x=>{const n=missing(x).length;return `<button data-a="bus" data-v="${esc(x)}" aria-pressed="${x===b}">${face(x)}<span>${L('버스','Bus')} ${esc(x)}<small>${D.day.dep[x]?L('출발함','Departed'):n?n+L('명 남음',' left'):L('모두 탑승','All on')}</small></span></button>`}).join('')}</div>
+  <ul>${all.concat(out).map(k=>{const go=['w','p'].includes(S(k).st);return `<li${go?'':off(k)||' class="in"'}>${who(k,esc(k.cls)+(S(k).st==='w'?` · <span class="chg">${L('픽업 안 함','Not picked up')}</span>`:''),false)}${go?`<button class="go ${bc(b)}" data-a="set" data-s="b" data-v="${esc(k.id)}">${L('탑승','Board')}</button>`:state(k)}</li>`}).join('')}</ul>`+
+  (m.length&&!dep?`<div class="miss">${L(`출발 금지! ${m.length}명이 안 탔어요`,`Do not leave! ${m.length} not on the bus`)}${m.map(k=>`<div class="m"><span class="ph">${pic(k)}</span><b dir="auto">${esc(k.name)}</b> ${esc(k.cls)}</div>`).join('')}</div>`:'')+
+  (dep?`<div class="float">${face(b)}<div>${L(`출발 확인함 ${esc(dep.t)} (${dep.n}명)`,`Departed ${esc(dep.t)} (${dep.n} children)`)}</div></div>`:
+   m.length?`<div class="float ${bc(b)}"><b>${on}<small>/${all.length}</small></b><div>${L(`${m.length}명 더 타야 해요`,`${m.length} still to board`)}<u><i style="width:${on/all.length*100}%"></i></u></div></div>`:
+   `<div class="float all"><button class="main ${bc(b)}" data-a="depart">${L(`버스 ${esc(b)} 마지막 확인`,`Bus ${esc(b)}: final check`)}</button></div>`)},
  log(){
   const at=new Date();at.setDate(at.getDate()-at.getDay()+7*(ui.week||0));const all=allDays(),{week,kids,bs}=weekOf(at,all),f=dm;
   const cell=q=>!q?'':q.s==='b'?tag2(q.b):q.s==='a'?L('결석','Abs.'):q.s==='o'?L('다른 하교','Other'):q.s==='p'?`<span class="chg">${L('픽업만','Not on')}</span>`:'–';
@@ -268,7 +303,7 @@ const V={
   (PWA?'':`<p class="hint">${L('이 링크는 연습용입니다. 실제 아이들 이름과 사진은 인터넷 없이 열리는 설치용 버전에 넣어 주세요.','This link is for practice. Put real names and photos in the installed version, which opens without internet.')}</p>`)+
   `<button class="main" data-a="edit">${L('아이 추가','Add a child')}</button><div class="row"><button class="sub" data-a="bulk">${L('여러 명 붙여넣기','Paste a list')}</button><button class="sub" data-a="copylist">${L('명단 복사(백업)','Copy list (backup)')}</button></div><button class="sub" data-a="report">${L('오늘 결과 복사 (영어)','Copy today\'s report (English)')}</button>`+
   (PWA?`<div class="row"><button class="sub" data-a="backup">${L('백업 파일 만들기','Make backup file')}</button><button class="sub" data-a="restore">${L('백업 파일 가져오기','Open backup file')}</button></div><p class="hint">${L('백업 파일에는 명단, 사진, 오늘 체크가 비밀번호로 잠겨 들어갑니다. 다른 휴대폰으로 옮길 때 씁니다.','The backup file holds the list, photos and today\'s checks, locked with a password. Use it to move to another phone.')}</p><p class="hint"><b>${L('인터넷 없이 열기:','Opens without internet:')} ${ready?L('준비됨','Ready'):L('아직 준비 안 됨. 인터넷이 될 때 잠시 열어 두세요.','Not ready yet. Keep the app open for a moment while online.')}</b></p>`:'')+
-  classes().map((c,i)=>`<h2>${ct(c)}${i?`<button data-a="up" data-v="${i}" style="font-size:15px;font-weight:600">${L('먼저 돌기 ↑','Visit earlier ↑')}</button>`:`<small>${L('첫 번째로 도는 반','First class to visit')}</small>`}</h2><ul>${sorted().filter(k=>k.cls===c).map(k=>`<li><span class="ph">${pic(k)}</span>${`<div class="who"><b dir="auto">${esc(k.name)}</b><span>${esc(k.ko)}</span><span>${tag(k.bus)} ${esc(memo(k))}</span></div>`}<button class="no" data-a="edit" data-v="${esc(k.id)}">${L('수정','Edit')}</button></li>`).join('')}</ul>`).join('')+
+  classes().map((c,i)=>`<h2>${ct(c)}${i?`<button data-a="up" data-v="${i}" style="font-size:15px;font-weight:600">${L('먼저 돌기 ↑','Visit earlier ↑')}</button>`:`<small>${L('첫 번째로 도는 반','First class to visit')}</small>`}</h2><ul>${sorted().filter(k=>k.cls===c).map(k=>`<li><span class="ph">${pic(k)}</span>${`<div class="who"><b dir="auto">${esc(k.name)}</b><span>${tag2(k.bus)}${[k.ko,memo(k)].filter(Boolean).map(esc).join(' · ')}</span></div>`}<button class="no" data-a="edit" data-v="${esc(k.id)}">${L('수정','Edit')}</button></li>`).join('')}</ul>`).join('')+
   `<button class="sub danger" style="margin-top:30px" data-a="reset">${L('오늘 체크 모두 지우기','Clear today\'s checks')}</button><button class="sub danger" data-a="wipe">${L('명단 전체 지우기','Delete the whole list')}</button><p class="hint">${L('명단, 사진, 체크는 이 휴대폰 안에만 저장되고 다른 곳으로 보내지 않습니다. 체크는 날짜가 바뀌면 기록으로 넘어가고 새로 시작합니다. 명단 복사에는 사진이 들어가지 않습니다.','The list, photos and checks stay on this phone and are not sent anywhere. Each day\'s checks move to History and start fresh. Copying the list does not include photos.')}</p>`}
 };
 const empty=()=>`<h2>${L('명단이 비어 있습니다','The list is empty')}</h2><p>${L('명단 화면에서 아이를 추가하면 여기에 반별로 나타납니다.','Children you add on the List screen appear here by class.')}</p><button class="main" data-a="tab" data-v="list">${L('명단으로 가기','Go to the list')}</button>`;
@@ -279,7 +314,7 @@ function render(){
   const f=document.activeElement?.dataset?.k,n=t=>D.kids.filter(k=>S(k).st===t).length,d=new Date();
   $('#date').textContent=d.toLocaleDateString(L('ko-KR','en-GB'),{month:L('long','short'),day:'numeric',weekday:'short'});
   $('#nums').innerHTML=[['w',L('교실에 남음','In class')],['p',L('나와 함께','With me')],['b',L('버스 탑승','On bus')]].map(([k,t])=>`<div><b>${n(k)}</b><span>${t}</span></div>`).join('');
-  $('#main').innerHTML=alerts()+V[ui.tab]();
+  document.documentElement.dataset.tab=ui.tab;$('#main').innerHTML=alerts()+V[ui.tab]();
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(f)document.querySelector(`[data-k="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
 }
@@ -287,11 +322,11 @@ function render(){
 const close=()=>`<button class="sub" data-a="close">${L('닫기','Close')}</button>`;
 const ask=(h,p,act,label)=>`<h2>${h}</h2><p>${p}</p><button class="main" data-a="${act}">${label}</button>${close()}`;
 const F={
- kid(id){const k=D.kids.find(x=>x.id===id);if(!k)return'';const s=S(k);return `<h2><span dir="auto">${esc(k.name)}</span>${ct(k.cls)}</h2><div class="ph big">${pic(k)}</div><p class="hint">${esc(k.ko)} ${esc(memo(k))}</p><div class="lab">${L('오늘 상태','Status today')}</div><div class="chips">${Object.keys(TXT).map(t=>`<button data-a="set" data-s="${t}" data-v="${esc(id)}" aria-pressed="${s.st===t}">${TXT[t]}</button>`).join('')}</div><p class="hint">${L('다른 하교: 부모님이 데려가는 등 오늘 버스를 타지 않는 경우','Other ride: not taking the bus today, for example collected by a parent')}</p><div class="lab">${L('오늘만 다른 버스','Different bus today only')}</div><div class="chips">${[...new Set(['A','B',...buses(),k.bus])].sort().map(b=>`<button class="pickbus" data-a="todaybus" data-b="${esc(b)}" data-v="${esc(id)}" aria-pressed="${busOf(k)===b}">${tag(b)}</button>`).join('')}</div><label for="f-note">${L('오늘 메모','Note for today')}</label><input id="f-note" value="${esc(s.note)}" maxlength="80"><button class="main" data-a="note" data-v="${esc(id)}">${L('메모 저장','Save note')}</button>${close()}`},
+ kid(id){const k=D.kids.find(x=>x.id===id);if(!k)return'';const s=S(k);return `<h2><span dir="auto">${esc(k.name)}</span>${ct(k.cls)}</h2><div class="ph big">${pic(k)}</div><p class="hint">${[k.ko,memo(k)].filter(Boolean).map(esc).join(' · ')}</p><div class="lab">${L('오늘 상태','Status today')}</div><div class="chips">${Object.keys(TXT).map(t=>`<button data-a="set" data-s="${t}" data-v="${esc(id)}" aria-pressed="${s.st===t}">${TXT[t]}</button>`).join('')}</div><p class="hint">${L('다른 하교: 부모님이 데려가는 등 오늘 버스를 타지 않는 경우','Other ride: not taking the bus today, for example collected by a parent')}</p><div class="lab">${L('오늘만 다른 버스','Different bus today only')}</div><div class="chips">${[...new Set(['A','B',...buses(),k.bus])].sort().map(b=>`<button class="pickbus" data-a="todaybus" data-b="${esc(b)}" data-v="${esc(id)}" aria-pressed="${busOf(k)===b}">${tag(b)}</button>`).join('')}</div><label for="f-note">${L('오늘 메모','Note for today')}</label><input id="f-note" value="${esc(s.note)}" maxlength="80"><button class="main" data-a="note" data-v="${esc(id)}">${L('메모 저장','Save note')}</button>${close()}`},
  edit(id){const k=D.kids.find(x=>x.id===id)||{bus:'A'};return `<h2>${id?L('아이 정보 수정','Edit child'):L('아이 추가','Add a child')}</h2><div class="ph big" id="prev">${pic(k)}</div><label for="f-photo">${L('사진 (선택)','Photo (optional)')}</label><input id="f-photo" type="file" accept="image/*"><p class="hint">${L('학교 허락을 받은 뒤에 넣어 주세요. 얼굴이 가운데 오는 사진이 좋습니다. 작게 줄여서 이 휴대폰 안에만 저장합니다.','Add one only with the school\'s permission. A photo with the face in the centre works best. It is made smaller and kept only on this phone.')}</p><button class="sub" data-a="nophoto" id="nophoto" ${P[id]?'':'hidden'}>${L('사진 지우기','Remove photo')}</button>${[['cls',L('반','Class'),L('예: G1-A','e.g. G1-A')],['name',L('이름 (학교 명단 그대로)','Name (as on the school list)'),''],['ko',L('한글 발음','Korean pronunciation (optional)'),''],['bus',L('버스','Bus'),L('A 또는 B','A or B')],['memo',L('알아보는 특징','How to recognise them'),L('예: 파란 안경','e.g. blue glasses')]].map(([f,l,p])=>`<label for="f-${f}">${l}</label><input id="f-${f}" dir="auto" value="${esc(k[f])}" placeholder="${p}" maxlength="80" autocomplete="off">`).join('')}<p class="hint danger" id="err" role="alert"></p><button class="main" data-a="savekid" data-v="${esc(id||'')}">${L('저장','Save')}</button>${id?`<button class="sub danger" data-a="del" data-v="${esc(id)}">${L('명단에서 삭제','Remove from list')}</button>`:''}${close()}`},
  bulk(){return `<h2>${L('여러 명 붙여넣기','Paste a list')}</h2><p>${L('한 줄에 한 명씩, 이 순서로 적습니다.','One child per line, in this order.')}<br><b>${L('반 | 이름 | 한글 발음 | 버스 | 특징','Class | Name | Korean pronunciation | Bus | Notes')}</b></p><p class="hint">${L('발음과 특징은 비워도 됩니다. 저장하면 지금 명단이 새 명단으로 바뀝니다.','Pronunciation and notes can be empty, but keep the | marks. Saving replaces the current list.')}</p><label for="f-bulk">${L('명단','List')}</label><textarea id="f-bulk" dir="auto" placeholder="${L('G1-A | Jana Haddad | 자나 하다드 | A | 노란 머리핀','G1-A | Jana Haddad | | A | yellow hair clip')}"></textarea><p class="hint danger" id="err" role="alert"></p><button class="main" data-a="savebulk">${L('이 명단으로 바꾸기','Replace with this list')}</button>${close()}`},
  notice(){return `<h2>${L('오늘 공지','Today\'s notice')}</h2><label for="f-notice">${L('톡방이나 선생님께 들은 변경 사항','Changes from the group chat or teachers')}</label><textarea id="f-notice" dir="auto" maxlength="1000">${esc(D.day.notice)}</textarea><p class="hint">${L('글로만 보여집니다. 결석이나 버스 변경은 아이 이름을 눌러 직접 바꿔 주세요.','This is only shown as text. For an absence or a bus change, tap the child\'s name and change it there.')}</p><button class="main" data-a="savenotice">${L('저장','Save')}</button>${close()}`},
- depart(b){const n=riders(b).length;return `<h2><span>${tag(b)} ${L('마지막 확인','final check')}</span></h2><p style="font-size:19px">${L('버스 안에 올라가 아이들을 직접 세어 주세요.','Get on the bus and count the children yourself.')}<br>${L('','Are there ')}<b style="font-size:44px;line-height:1.2">${n}${L('명','')}</b>${L('이 맞나요?','?')}</p><button class="main ${bc(b)}" data-a="departok" data-v="${esc(b)}">${L(`${n}명 맞음, 출발 확인`,`Yes, ${n}. Confirm departure`)}</button><button class="sub danger" data-a="recount">${L('수가 다름','The number is different')}</button>`},
+ depart(b){const n=riders(b).length;return `${face(b,'xl')}<h2>${L(`버스 ${esc(b)} 마지막 확인`,`Bus ${esc(b)}: final check`)}</h2><p style="font-size:19px">${L('버스 안에 올라가 아이들을 직접 세어 주세요.','Get on the bus and count the children yourself.')}<br>${L('','Are there ')}<b style="font-size:44px;line-height:1.2">${n}${L('명','')}</b>${L('이 맞나요?','?')}</p><button class="main ${bc(b)}" data-a="departok" data-v="${esc(b)}">${L(`${n}명 맞음, 출발 확인`,`Yes, ${n}. Confirm departure`)}</button><button class="sub danger" data-a="recount">${L('수가 다름','The number is different')}</button>`},
  backup(){return `<h2>${L('백업 파일 만들기','Make backup file')}</h2><p>${L('비밀번호를 정해 주세요. 잊으면 이 파일은 열 수 없습니다.','Choose a password. Without it, this file cannot be opened.')}</p><label for="f-pw">${L('비밀번호 (8자 이상)','Password (8 or more characters)')}</label><input id="f-pw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80"><p class="hint danger" id="err" role="alert"></p><button class="main" data-a="makefile">${L('잠긴 파일 만들기','Make locked file')}</button>${close()}`},
  sendfile(){return `<h2>${L('백업 파일이 준비됐습니다','The backup file is ready')}</h2><p>${L('다른 휴대폰으로 보내거나 이 휴대폰에 저장하세요. 비밀번호는 파일과 함께 보내지 마세요.','Send it to the other phone or save it here. Do not send the password with the file.')}</p><button class="main" data-a="share">${L('보내기 또는 저장','Send or save')}</button>${close()}`},
  restore(){return `<h2>${L('백업 파일 가져오기','Open backup file')}</h2><p>${L('이 휴대폰의 명단, 사진, 오늘 체크가 파일의 내용으로 바뀝니다. 되돌릴 수 없습니다.','The list, photos and today\'s checks on this phone will be replaced by the file. This cannot be undone.')}</p><label for="f-file">${L('백업 파일','Backup file')}</label><input id="f-file" type="file"><p class="hint find">${L('파일이 안 보이면: <b>둘러보기 → iCloud Drive</b><br>또는 <b>bus-check</b> 검색','Can\'t see the file? <b>Browse → iCloud Drive</b><br>or search <b>bus-check</b>')}</p><label for="f-pw">${L('비밀번호','Password')}</label><input id="f-pw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80"><p class="hint danger" id="err" role="alert"></p><button class="main" data-a="openfile">${L('가져오기','Open and replace')}</button>${close()}`},
