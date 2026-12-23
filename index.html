@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>하교 버스 체크</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffc60b"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffc60b"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{color-scheme:light dark;--bus:#ffc60b;--on:#17140a;--bg:light-dark(#fff,#14130f);--ink:light-dark(#17140a,#fbf6e6);--soft:light-dark(#625c4a,#b9b199);--line:light-dark(#ded8c6,#3b372b);--cool:light-dark(#dde3ea,#3a444f);--zone:light-dark(#fff6d6,#26220f);--red:light-dark(#c8102e,#ff7a83);--redbg:light-dark(#ffe9ec,#3d1318);--solid:light-dark(#17140a,#fbf6e6);--onsolid:light-dark(#fff,#17140a)}
+:root{color-scheme:light dark;--low:env(safe-area-inset-bottom,0px);--bus:#ffc60b;--on:#17140a;--bg:light-dark(#fff,#14130f);--ink:light-dark(#17140a,#fbf6e6);--soft:light-dark(#625c4a,#b9b199);--line:light-dark(#ded8c6,#3b372b);--cool:light-dark(#dde3ea,#3a444f);--zone:light-dark(#fff6d6,#26220f);--red:light-dark(#c8102e,#ff7a83);--redbg:light-dark(#ffe9ec,#3d1318);--solid:light-dark(#17140a,#fbf6e6);--onsolid:light-dark(#fff,#17140a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* The installed iPhone app always leaves room for the home bar, even if the phone reports none. */
+:root.iosapp{--low:max(env(safe-area-inset-bottom,0px),30px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:calc(150px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;touch-action:manipulation;padding:0 14px}
 :focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
 header,main,.in{max-width:680px;margin:auto}
-.top{position:sticky;top:0;z-index:3;background:var(--bus);color:var(--on)}
+.top{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);position:sticky;top:0;z-index:3;background:var(--bus);color:var(--on)}
 header{padding:10px 16px 12px}
 h1{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:8px}
 h1{align-items:center}
@@ -27,7 +29,7 @@ h1 span{font-weight:500;font-size:15px}
 .nums div:first-child{border:0;padding:0}
 .nums b{display:block;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums}
 .nums span{font-size:14px}
-main{padding:12px 16px 170px}
+main{padding:12px max(16px,env(safe-area-inset-right,0px)) calc(170px + var(--low)) max(16px,env(safe-area-inset-left,0px))}
 .warn{background:var(--redbg);color:var(--red);padding:10px 14px;border-radius:10px;margin:0 0 12px;font-weight:600}
 .notice{width:100%;text-align:start;background:var(--zone);padding:10px 14px;margin-bottom:12px;white-space:pre-wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
@@ -80,11 +82,11 @@ li.off b{text-decoration:line-through;color:var(--soft)}
 .danger{color:var(--red)}
 .miss{background:var(--redbg);color:var(--red);border-radius:10px;padding:12px 14px;margin-top:14px;font-weight:600}
 .miss b{font-size:18px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:4;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:4;padding-bottom:var(--low)}
 nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 nav button{min-height:62px;border-radius:0;font-weight:700;font-size:15px;padding:0 4px;color:var(--soft)}
 nav [aria-current=page]{color:var(--ink);box-shadow:inset 0 5px var(--ink)}
-#toast{position:fixed;inset:auto 12px calc(72px + env(safe-area-inset-bottom,0px));z-index:5;max-width:656px;margin:auto;background:var(--solid);color:var(--onsolid);border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:52px}
+#toast{position:fixed;inset:auto 12px calc(72px + var(--low));z-index:5;max-width:656px;margin:auto;background:var(--solid);color:var(--onsolid);border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:52px}
 #toast button{font-weight:700;text-decoration:underline;flex:none}
 .wk{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .wk b{font-size:19px}.wk button{font-size:24px;width:52px;padding:0;background:var(--cool)}.wk button:disabled{opacity:.3}
@@ -95,7 +97,7 @@ td{border-top:1px solid var(--line);padding:7px 0;text-align:center;font-size:14
 td+td{overflow-wrap:normal}td:first-child b{display:block;font-size:16px;line-height:1.2}td:first-child span{font-size:13px;color:var(--soft)}
 td+td .tag{min-width:32px;padding:4px 0;font-size:16px}
 .now{color:var(--ink);font-weight:800}
-dialog{border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:680px;max-height:90%;overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0}
+dialog{border:0;padding:20px 16px calc(20px + var(--low));margin:auto auto 0;width:100%;max-width:680px;max-height:90%;overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0}
 dialog::backdrop{background:#000a}
 dialog h2{margin-top:0}
 label,.lab{display:block;font-weight:600;margin:14px 0 6px}
@@ -151,6 +153,7 @@ const NAMES=SAMPLE.split('\n').map(l=>l.split('|')[1].trim());
 const pic=k=>{const i=D.sample?NAMES.indexOf(k.name):-1,at=D.kids.findIndex(x=>x.id===k.id),u=P[k.id]||(i>=0?demoFace(i):standIn(at<0?D.kids.length:at));return `<img alt="" src="${esc(u)}">`};
 // Installed copies on iPhone keep their own storage, separate from Safari, so data must be entered in the installed app.
 const INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(PWA&&INSTALLED&&IOS)document.documentElement.classList.add('iosapp');
 let ready=false,file=null;
 const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)},unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const keyOf=async(pw,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
